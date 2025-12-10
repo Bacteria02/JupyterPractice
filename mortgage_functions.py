@@ -18,6 +18,9 @@ def loan_to_value_calc(principal, down_payment) -> float:
 def is_pmi_needed(loan_to_value) -> bool:
     return loan_to_value > 80
 
+def find_down_payment_rate(principal, down_payment) -> float:
+    return down_payment / principal  * 100
+
 
 def mortgage_calc(principal, down_payment, annual_rate, years) -> tuple:
     loan = loan_amount_cal(principal, down_payment)
@@ -28,6 +31,6 @@ def mortgage_calc(principal, down_payment, annual_rate, years) -> tuple:
     total_payment_paid = monthly_payment * n
     total_interest_paid = total_payment_paid - loan
     loan_to_value = loan_to_value_calc(principal, down_payment)
-    down_payment_percentage = down_payment / principal * 100
+    down_payment_rate = find_down_payment_rate(principal, down_payment)
 
-    return monthly_payment, total_interest_paid, loan_to_value, down_payment_percentage
+    return monthly_payment, total_payment_paid, total_interest_paid, loan_to_value, down_payment_rate
